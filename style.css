@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    min-height: 100vh;
+    color: #684b5e;
+
+    background:
+        radial-gradient(circle at 10% 20%,
+        #ffc9df 0%, transparent 30%),
+
+        radial-gradient(circle at 90% 80%,
+        #e3d0ff 0%, transparent 30%),
+
+        linear-gradient(135deg,
+        #fff0f6, #ffe1ed, #f4eaff, #fff7fb);
+
+    background-attachment: fixed;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* TOP LABEL */
+
+.top-label {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #ffffff;
+    border: 2px solid #ffc4da;
+    border-radius: 50px;
+    color: #d45c8c;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px #efb9d055;
+    margin-bottom: 20px;
+}
+
+/* MAIN TITLE */
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 60px;
+    color: #d45c8c;
+    text-shadow:
+        3px 3px 0px #ffffff,
+        5px 5px 15px #e7a5c0;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #89657c;
+    margin-bottom: 30px;
+}
+
+/* MAIN CARD */
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.93);
+    border: 3px solid #ffd1e3;
+    border-radius: 35px;
+    padding: 35px;
+
+    box-shadow:
+        0 12px 35px rgba(190, 100, 150, 0.18),
+        inset 0 0 20px #fff0f6;
+
+    animation: fadeIn 0.7s ease;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RIBBON DECORATION */
+
+.card::before {
+    content: "🎀";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    filter: drop-shadow(0 4px 5px #e9b2c8);
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 34px;
+    color: #d45c8c;
+    margin-bottom: 20px;
+}
+
+/* CUTE ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 125px;
+    height: 85px;
+    margin: 10px auto 20px;
+    background: linear-gradient(
+        135deg, #ffb8d2, #f18db4
+    );
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 7px 15px #e7a5c080;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 62.5px solid transparent;
+    border-right: 62.5px solid transparent;
+    border-top: 48px solid #df75a0;
+}
+
+.heart {
+    position: absolute;
+    top: 31px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 30px;
+    text-shadow: 0 2px 5px #d65e8e;
+}
+
+/* PHOTO ALBUM */
+
+.album {
+    position: relative;
+    background: #fff0f6;
+    border: 2px dashed #edb3ce;
+    padding: 25px 18px;
+    border-radius: 25px;
+    margin: 20px 0;
+}
+
+.album h3 {
+    font-family: 'Pacifico', cursive;
+    color: #c95783;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+}
+
+/* POLAROID PHOTOS */
+
+.photo-frame {
+    position: relative;
+    width: 45%;
+    background: white;
+    padding: 10px 10px 25px;
+    border-radius: 5px;
+    box-shadow: 0 6px 15px #c58aa655;
+    transition: 0.3s;
+}
+
+.photo-frame:first-child {
+    transform: rotate(-5deg);
+}
+
+.photo-frame:last-child {
+    transform: rotate(5deg);
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 3;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+}
+
+/* PINK PHOTO TAPE */
+
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 19px;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    background: rgba(245, 167, 197, 0.8);
+    z-index: 2;
+}
+
+.album-caption {
+    margin-top: 25px;
+    color: #b06a8a;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.description {
+    margin: 20px 0;
+    font-size: 16px;
+    color: #89657c;
+}
+
+/* CUTE BUTTONS */
+
+button {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(
+        135deg, #f58bb5, #d95c91
+    );
+    color: white;
+    border: 2px solid #ffffff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 6px 15px #df83aa66;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(
+        135deg, #e77ba8, #c94e85
+    );
+    box-shadow: 0 10px 20px #df83aa88;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* LETTER DESIGN */
+
+.letter-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.letter-content {
+    text-align: left;
+    background: #fff7fa;
+    border: 2px dashed #efb9cf;
+    border-radius: 20px;
+    padding: 25px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #624b59;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.christmas-message {
+    text-align: center;
+    color: #d45c8c;
+    font-weight: bold;
+    font-size: 21px;
+}
+
+.signature {
+    text-align: right;
+    color: #c95783;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+/* SNOW ANIMATION */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.9;
+    text-shadow: 0 0 8px #d8a7c5;
+    animation: snowfall linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) translateX(0);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(60px);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 22px 15px;
+        border-radius: 25px;
+    }
+
+    .album {
+        padding: 18px 10px;
+    }
+
+    .album h3 {
+        font-size: 21px;
+    }
+
+    .photo-gallery {
+        gap: 12px;
+    }
+
+    .photo-frame {
+        padding: 6px 6px 18px;
+    }
+
+    .photo-frame img {
+        height: 150px;
+    }
+
+    .letter-content {
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
